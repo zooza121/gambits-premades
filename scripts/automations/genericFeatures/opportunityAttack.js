@@ -115,7 +115,9 @@ export async function opportunityAttackScenarios({tokenUuid, regionUuid, regionS
     let hasSentinel = effectOriginActor.items.find(i => i.flags["gambits-premades"]?.gpsUuid === "f7c0b8c6-a36a-4f29-8adc-38ada0ac186c");
 
     //Check if token is disengaged and origin token does not have Sentinel
-    let isDisengaged = token.actor.effects.some(e => e.name.toLowerCase() === "disengage");
+    let isDisengaged = token.actor.effects.some(e =>
+    ["disengage", "disengaged"].includes(e.name.toLowerCase())
+    );
     if(isDisengaged && !hasSentinel) {
         if(debugEnabled) game.gps.logInfo(`Opportunity Attack for ${effectOriginActor.name} failed because token is using disengage`);
         return;
